@@ -11,7 +11,7 @@ import os
 @st.cache_data
 def get_distance_matrix(coords):
     """Fetches a distance matrix from OpenRouteService."""
-    api_key = os.getenv("ORS_API_KEY") or st.secrets.get("ORS_API_KEY")
+    api_key = os.environ.get("ORS_API_KEY") or st.secrets.get("ORS_API_KEY")
     client = openrouteservice.Client(key=api_key)
     matrix = client.distance_matrix(
         locations=coords, profile='driving-car', metrics=['distance'], units='km')
@@ -21,7 +21,7 @@ def get_distance_matrix(coords):
 @st.cache_data
 def get_directions(route_coords):
     """Fetches detailed route geometry from OpenRouteService."""
-    api_key = os.getenv("ORS_API_KEY") or st.secrets.get("ORS_API_KEY")
+    api_key = os.environ.get("ORS_API_KEY") or st.secrets.get("ORS_API_KEY")
     client = openrouteservice.Client(key=api_key)
     return client.directions(
         coordinates=route_coords,
