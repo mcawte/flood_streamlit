@@ -32,7 +32,7 @@ def get_flood_overlay_from_langflow(bbox, analysis_date):
     Sends route coordinates and a single date to the Langflow endpoint.
     Returns structured data for flood detection.
     """
-    url = "http://localhost:7860/api/v1/run/c496e528-0a6d-4be4-a4a7-f569309e1914"
+    url = "http://datastax-langflow-langflow.apps.cluster-r8fxn.r8fxn.sandbox753.opentlc.com/api/v1/run/8ea6762f-4e34-4354-a714-1ba99a02b236"
     api_key = st.secrets.get("LANGFLOW_API_KEY", "")
 
     headers = {

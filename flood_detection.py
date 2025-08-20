@@ -28,10 +28,10 @@ def get_flood_overlay_from_langflow_cached(bbox, analysis_date):
     """
     Cached version of Langflow flood detection API call for a single tile.
     """
-    url = "http://localhost:7860/api/v1/run/c496e528-0a6d-4be4-a4a7-f569309e1914"
-    api_key = st.secrets.get("LANGFLOW_API_KEY", "")
+    url = "http://datastax-langflow-langflow.apps.cluster-r8fxn.r8fxn.sandbox753.opentlc.com/api/v1/run/8ea6762f-4e34-4354-a714-1ba99a02b236?stream=false"
+    # api_key = st.secrets.get("LANGFLOW_API_KEY", "")
 
-    headers = {"x-api-key": api_key, "Content-Type": "application/json"}
+    headers = {"Content-Type": "application/json"}
     payload = {
         "input_value": json.dumps({"bounding_box": ",".join(map(str, bbox)), "analysis_date": analysis_date}),
         "output_type": "chat",
