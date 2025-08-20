@@ -3,6 +3,7 @@ import openrouteservice
 import numpy as np
 import requests
 import json
+import os
 
 # --- Caching Functions for API Calls ---
 
@@ -10,7 +11,8 @@ import json
 @st.cache_data
 def get_distance_matrix(coords):
     """Fetches a distance matrix from OpenRouteService."""
-    client = openrouteservice.Client(key=st.secrets["ORS_API_KEY"])
+    api_key = os.getenv("ORS_API_KEY") or st.secrets.get("ORS_API_KEY")
+    client = openrouteservice.Client(key=api_key)
     matrix = client.distance_matrix(
         locations=coords, profile='driving-car', metrics=['distance'], units='km')
     return (np.array(matrix["distances"]) * 1000).astype(int)
@@ -19,7 +21,8 @@ def get_distance_matrix(coords):
 @st.cache_data
 def get_directions(route_coords):
     """Fetches detailed route geometry from OpenRouteService."""
-    client = openrouteservice.Client(key=st.secrets["ORS_API_KEY"])
+    api_key = os.getenv("ORS_API_KEY") or st.secrets.get("ORS_API_KEY")
+    client = openrouteservice.Client(key=api_key)
     return client.directions(
         coordinates=route_coords,
         profile='driving-car',
